@@ -131,7 +131,7 @@ export default function Sidebar() {
         </nav>
 
         {/* Desktop Collapse Toggle */}
-        <div className="hidden lg:flex items-center justify-center py-3 border-t border-white/5 shrink-0">
+        <div className="hidden lg:flex items-center justify-center py-1 border-t border-white/5 shrink-0">
           <button
             onClick={toggleCollapse}
             className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/5 transition-all"

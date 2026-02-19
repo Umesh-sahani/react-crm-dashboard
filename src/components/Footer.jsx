@@ -5,7 +5,7 @@ export default function Footer() {
         © 2026 <span className="font-semibold text-slate-500 dark:text-slate-300">CRM Pro</span>. All rights reserved.
       </p>
       <p className="text-[11px] text-slate-400 hidden sm:block">
-        v1.0.0 · Powered by <span className="font-medium text-primary">React</span>
+        v1.0.0 · Developed by <span className="font-medium text-primary">Umesh Sahani</span>
       </p>
     </footer>
   );
