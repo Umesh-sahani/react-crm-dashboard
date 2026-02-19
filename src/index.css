@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sidebar: #051124;
+  --color-sidebar-hover: #0a1f3d;
+  --color-sidebar-active: #0d2a52;
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-accent: #06b6d4;
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-border: #334155;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f1f5f9;
+  transition: background-color 0.3s ease;
+}
+
+.dark body,
+body:where(.dark *) {
+  background-color: #0f172a;
+}
+
+/* Custom utility classes */
+.sidebar-link {
+  @apply flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300 rounded-md transition-all duration-200 hover:bg-sidebar-hover hover:text-white;
+}
+
+.sidebar-link.active {
+  @apply bg-primary text-white font-medium;
+}
+
+.badge {
+  @apply px-2.5 py-0.5 text-xs font-medium rounded-full;
+}
+
+.badge-new { @apply bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300; }
+.badge-contacted { @apply bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300; }
+.badge-qualified { @apply bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300; }
+.badge-proposal { @apply bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300; }
+.badge-negotiation { @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300; }
+.badge-won { @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300; }
+.badge-lost { @apply bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300; }
+
+.priority-high { @apply bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300; }
+.priority-medium { @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300; }
+.priority-low { @apply bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300; }
+
+.badge-active { @apply bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300; }
+.badge-inactive { @apply bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400; }
+
+.table-header {
+  @apply px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-50 dark:bg-slate-800 dark:text-slate-400;
+}
+
+.table-cell {
+  @apply px-4 py-3 text-sm text-slate-700 whitespace-nowrap dark:text-slate-300;
+}
+
+/* Chart tooltip */
+.chart-tooltip {
+  @apply absolute bg-slate-800 text-white text-xs px-2 py-1 rounded shadow-lg pointer-events-none;
+}
